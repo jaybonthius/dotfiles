@@ -304,12 +304,10 @@ in
       emacs-tramp-rpc-server
       opener
     ]
-    # On Linux use the distro compiler so builds see distro -dev headers/libs.
+    # Use the native compiler: the distro toolchain on Linux and Apple's
+    # Command Line Tools on macOS, so ordinary builds see native headers/libs.
     # clangd remains Nix-managed and reads the real compiler from each project's
     # compilation database.
-    ++ lib.optionals (!stdenv.isLinux) [
-      gcc
-    ]
     ++ lib.optionals stdenv.isLinux [
       gdb # Native DAP adapter for dape (GDB 14.1+)
       netcat-openbsd
@@ -460,6 +458,16 @@ in
       # TRAMP may start a shell with a reduced PATH but inherited "already sourced"
       # flags, so the Nix and Home Manager profile scripts skip path setup.
       fish_add_path --prepend --global $HOME/.nix-profile/bin /nix/var/nix/profiles/default/bin $HOME/.local/share/pnpm
+    '' + lib.optionalString pkgs.stdenv.isDarwin ''
+      # Native dependency discovery must also work in noninteractive shells
+      # launched by build tools, editors, and remote sessions.
+      fish_add_path --append --global /opt/homebrew/bin
+      if command -q brew
+          set -l openssl_pkgconfig (brew --prefix openssl@3)/lib/pkgconfig
+          if test -d "$openssl_pkgconfig"; and not contains -- "$openssl_pkgconfig" $PKG_CONFIG_PATH
+              set -gx --path PKG_CONFIG_PATH "$openssl_pkgconfig" $PKG_CONFIG_PATH
+          end
+      end
     '';
     interactiveShellInit = builtins.readFile ./config/fish/config.fish;
   };
