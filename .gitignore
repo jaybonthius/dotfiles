@@ -1,4 +1,6 @@
 result
+# Emacs regenerates byte-compiled Lisp locally.
+*.elc
 .direnv/
 .pi/
 vendor/pi-interactive-subagents/
