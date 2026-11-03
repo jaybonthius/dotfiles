@@ -3,7 +3,7 @@
 # theme = dark:"Monokai Pro",light:"Monokai Pro Light"
 # theme = dark:modus-vivendi,light:modus-operandi
 # theme = dark:"Gruvbox Dark",light:"Gruvbox Light"
-theme = dark:modus-vivendi-tinted,light:modus-operandi-tinted
+theme = dark:"Modus Vivendi Tinted",light:"Modus Operandi Tinted"
 gtk-titlebar = false
 gtk-tabs-location = hidden
 
