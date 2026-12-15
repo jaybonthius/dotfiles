@@ -5,6 +5,7 @@
 #   ~/dotfiles/install.sh              # Run all steps
 #   ~/dotfiles/install.sh install-nix  # Run a single step
 #   ~/dotfiles/install.sh switch       # Apply home-manager config
+#   ~/dotfiles/install.sh macos-build-tools # Apply native macOS build dependencies
 #   ~/dotfiles/install.sh opener-ssh-forward # Repair stale remote opener sockets
 set -euo pipefail
 
@@ -33,6 +34,29 @@ setup_swap() {
     sudo swapon /swapfile
     echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
     ok "4G swapfile created and enabled"
+}
+
+macos_build_tools() {
+    [ "$(uname -s)" = "Darwin" ] || fail "macos-build-tools requires macOS"
+    /usr/bin/xcrun --show-sdk-path >/dev/null 2>&1 ||
+        fail "Install Apple's Command Line Tools with 'xcode-select --install', then rerun this step"
+
+    local brew_bin
+    brew_bin="$(command -v brew || true)"
+    if [ -z "$brew_bin" ] && [ -x /opt/homebrew/bin/brew ]; then
+        brew_bin=/opt/homebrew/bin/brew
+    fi
+    if [ -z "$brew_bin" ]; then
+        info "Installing Homebrew with its official installer..."
+        local installer
+        installer="$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        /bin/bash -c "$installer"
+        brew_bin=/opt/homebrew/bin/brew
+    fi
+
+    info "Applying native macOS build dependencies from Brewfile..."
+    "$brew_bin" bundle install --no-upgrade --file="$DOTFILES_DIR/Brewfile"
+    ok "Native macOS build dependencies ready"
 }
 
 install_nix() {
@@ -183,6 +207,8 @@ post_setup_notes() {
 run_all() {
     if [ "$(uname -s)" = "Linux" ]; then
         setup_swap
+    elif [ "$(uname -s)" = "Darwin" ]; then
+        macos_build_tools
     fi
     install_nix
     enable_flakes
@@ -200,6 +226,7 @@ else
         case "$step" in
             setup-swap)      setup_swap ;;
             install-nix)     install_nix ;;
+            macos-build-tools) macos_build_tools ;;
             enable-flakes)   enable_flakes ;;
             switch)          switch ;;
             opener-ssh-forward) opener_ssh_forward ;;
