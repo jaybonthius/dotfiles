@@ -650,6 +650,11 @@ in
     force = true;
   };
 
+  home.file.".pi/agent/models.base.json" = lib.mkIf (!isWorkMachine) {
+    source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/pi/models.base.json";
+    force = true;
+  };
+
   # Pi updates the upstream package; this shared loader selects its exact CLI
   # independently for interactive and Discord Pi processes.
   home.file.".pi/browser-runtime" = lib.mkIf (!isWorkMachine) {
@@ -1173,6 +1178,29 @@ in
           console.log(JSON.stringify(m(a, b), null, 2));
         ' "$base" "$local" > "$target"
       ''
+  );
+
+  # Keep machine-specific endpoints and credentials out of the shared model catalog.
+  home.activation.mergePiModels = lib.mkIf (!isWorkMachine) (
+    lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      (
+        if [[ -v DRY_RUN ]]; then exit 0; fi
+        cd "$HOME/.pi/agent"
+        umask 077
+        jq=${pkgs.jq}/bin/jq
+        if [ ! -f models.local.json ]; then
+          localModels='{}'
+          if [ -f models.json ]; then
+            localModels=$("$jq" -e --slurpfile base models.base.json '
+              delpaths([$base[0] | paths(scalars)])
+            ' models.json)
+          fi
+          printf '%s\n' "$localModels" > models.local.json
+        fi
+        merged=$("$jq" -es '.[0] * .[1]' models.base.json models.local.json)
+        printf '%s\n' "$merged" > models.json
+      )
+    ''
   );
 
   # Bot-only pi config dir for piscord (the Discord gateway). Mirrors the

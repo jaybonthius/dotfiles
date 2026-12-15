@@ -1,0 +1,19 @@
+{
+  "providers": {
+    "openai": {
+      "modelOverrides": {
+        "gpt-6.3-astra": { "contextWindow": 872000 }
+      }
+    },
+    "openai-2": {
+      "modelOverrides": {
+        "gpt-6.3-astra": { "contextWindow": 872000 }
+      }
+    },
+    "openai-3": {
+      "modelOverrides": {
+        "gpt-6.3-astra": { "contextWindow": 872000 }
+      }
+    }
+  }
+}
