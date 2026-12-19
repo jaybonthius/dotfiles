@@ -418,6 +418,8 @@ in
     CBM_MCP_BIN = "$HOME/.nix-profile/bin/codebase-memory-mcp";
     # Keep remote Plannotator sessions within an SSH-forwardable port range.
     PLANNOTATOR_PORT = "19432-19463";
+    # Stardust alpha refuses to run without a license; keep it outside release folders.
+    STARDUST_LICENSE = "$HOME/.config/stardust/stardust.license";
   };
 
   home.sessionPath = [
@@ -432,11 +434,21 @@ in
   # sessionPath does not skip missing directories, so gate it explicitly.
   ++ lib.optionals (!isWorkMachine) [
     "$HOME/racket/bin"
+    # Symlink to the active release's bin/<os>_<arch>; the CLI loads the
+    # adjacent plugins/ folder, so it must run from the release tree.
+    "$HOME/Code/stardust/current"
   ]
   ++ lib.optionals pkgs.stdenv.isDarwin [
     "/opt/homebrew/bin" # Apple Silicon Homebrew formulae such as rustup/node@24
     "${jimeh-emacs}/Applications/Emacs.app/Contents/MacOS/bin"
   ];
+
+  # sessionVariables and sessionPath reach login shells only; user services
+  # such as Tuna start Stardust themselves and need both from the user manager.
+  systemd.user.sessionVariables = lib.mkIf (pkgs.stdenv.isLinux && !isWorkMachine) {
+    STARDUST_LICENSE = "${config.home.homeDirectory}/.config/stardust/stardust.license";
+    PATH = "${config.home.homeDirectory}/Code/stardust/current:\${PATH}";
+  };
 
   # ── Fish shell ──────────────────────────────────────────────────────
   # home-manager generates its own config.fish (with session vars, etc.),
