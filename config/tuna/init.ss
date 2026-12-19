@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "020d32d17424b7a6d4492c4187cbfb967f18deee"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "b1f18685a6206286ff81983661b776ada7d37f56"))
 (import (tuna) (hooks) (options) (tables))
 
 ;;; Core
@@ -276,7 +276,9 @@
       (file "/home/jay/Code/stardust/stardust-alpha-261216022135/editors/emacs/grammars/libtree-sitter-dust.so"))
     (languages:define-language "dust" (grammar dust))
     (hooks:add! dust:mode-hook
-      (lambda () (options:set-local! strict-balance:mode #t)))))
+      (lambda () (options:set-local! strict-balance:mode #t)))
+    (hooks:add! dust:mode-hook
+      (lambda () (options:set-local! rainbow-delimiters:mode #t)))))
 (use-plugin gitattributes)
 (use-plugin gitignore)
 (use-plugin go
@@ -319,7 +321,9 @@
       (file "/home/jay/Code/stardust/stardust-alpha-261216022135/editors/emacs/grammars/libtree-sitter-ron.so"))
     (languages:define-language "ron" (grammar ron))
     (hooks:add! ron:mode-hook
-      (lambda () (options:set-local! strict-balance:mode #t)))))
+      (lambda () (options:set-local! strict-balance:mode #t)))
+    (hooks:add! ron:mode-hook
+      (lambda () (options:set-local! rainbow-delimiters:mode #t)))))
 (use-plugin rust
   (config
     (hooks:add! rust:mode-hook lsp:ensure)))
