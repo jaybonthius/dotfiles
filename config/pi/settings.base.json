@@ -21,7 +21,8 @@
     "../browser-runtime",
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@plannotator/pi-extension",
-    "https://github.com/sting8k/pi-vcc"
+    "https://github.com/sting8k/pi-vcc",
+    "npm:pi-intercom"
   ],
   "subagents": {
     "agentOverrides": {
