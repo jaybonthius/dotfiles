@@ -1883,8 +1883,16 @@ Uses `gh' for GitHub/GHE remotes, `fj' for Forgejo/Codeberg."
   ;; when its live REPL can answer something static analysis cannot.
   (cider-xref-fn-depth 90))
 
-;;; Chez Scheme: Geiser REPL, evaluation, documentation, and navigation.
-;;; Structural editing is provided by Symex above.
+;;; Chez Scheme: Geiser for the REPL, evaluation, documentation and
+;;; navigation.  Structural editing is provided by Symex above.
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs '(scheme-mode . ("czlsp" "--stdio"))))
+(add-hook 'scheme-mode-hook #'eglot-ensure)
+
+;; Chez top-level programs.  .sls is already in scheme-mode's default entry;
+;; .ss is dispatched between Chez and Gerbil below.
+(add-to-list 'auto-mode-alist '("\\.sps\\'" . scheme-mode))
+
 
 (use-package geiser
   :ensure t
@@ -1893,9 +1901,9 @@ Uses `gh' for GitHub/GHE remotes, `fj' for Forgejo/Codeberg."
   ;; Chez is the only Scheme implementation Geiser should consider.
   (geiser-active-implementations '(chez))
   (geiser-default-implementation 'chez)
-  ;; Enable Geiser and start a Chez REPL when opening a Scheme file.
+  ;; Enable Geiser in Scheme buffers; start the REPL on demand (M-x geiser).
   (geiser-mode-auto-p t)
-  (geiser-mode-start-repl-p t)
+  (geiser-mode-start-repl-p nil)
   ;; Keep dependencies and load paths isolated between projects.
   (geiser-repl-per-project-p t))
 
@@ -1904,7 +1912,9 @@ Uses `gh' for GitHub/GHE remotes, `fj' for Forgejo/Codeberg."
   :demand t
   :after geiser
   :custom
-  (geiser-chez-binary "scheme"))
+  ;; /usr/bin/scheme is Chez 9.5.8; use the threaded 10.4.1 build.
+  (geiser-chez-binary "/usr/lib/csv10.4.1/ta6le/scheme")
+  (geiser-chez-csug-url "https://cisco.github.io/ChezScheme/csug/"))
 
 ;;; Gerbil Scheme: load the editing mode from the local lsp-for-reals checkout
 ;;; (indentation that agrees with gxfmt, .gxfmt rules, here-strings).  To go
@@ -1913,34 +1923,65 @@ Uses `gh' for GitHub/GHE remotes, `fj' for Forgejo/Codeberg."
 ;;; `gerbil-mode' uses `gxi' for its inferior Scheme process; launch one with
 ;;; M-x run-scheme from a Gerbil buffer.  Eglot starts gxlsp automatically.
 
+(defun jb-scheme-or-gerbil-mode ()
+  "Open a .ss file in `gerbil-mode' if it is Gerbil code, else `scheme-mode'.
+Gerbil and Chez Scheme both use .ss.  Gerbil code sits under a gerbil.pkg,
+or (Gerbil's own bootstrap sources) declares a prelude, package or
+namespace, or imports a :module path, which Chez code never does."
+  (if (or (and buffer-file-name
+               (locate-dominating-file buffer-file-name "gerbil.pkg"))
+          (save-excursion
+            (goto-char (point-min))
+            (re-search-forward
+             "^\\(?:prelude\\|package\\|namespace\\):\\|(import :"
+             (min (point-max) 4000) t)))
+      (gerbil-mode)
+    (scheme-mode)))
+
 (use-package gerbil-mode
   :ensure nil
   :load-path "~/Code/workbench-gerbil/gerbil__v0.19-lsp-for-reals/etc"
   :demand t
   :hook (gerbil-mode . eglot-ensure)
-  :mode (("\\.ss\\'" . gerbil-mode)
-         ("\\.pkg\\'" . gerbil-mode))
+  :mode (("\\.pkg\\'" . gerbil-mode))
+  :config
+  ;; gerbil-mode.el claims every .ss file when it loads; replace its entry.
+  (setq auto-mode-alist
+        (cons '("\\.ss\\'" . jb-scheme-or-gerbil-mode)
+              (seq-remove (lambda (entry) (equal (car entry) "\\.ss\\'"))
+                          auto-mode-alist)))
   :custom
   (gerbil-program-name (or (executable-find "gxi") "gxi")))
+
+;;; Stardust: dust-mode, ron-mode, REPL and Eglot client from the release's
+;;; editors/emacs, per its README.  ~/Code/stardust/current links to the
+;;; active release's bin/<os>_<arch>, so the release root is two levels up;
+;;; re-pointing that link upgrades the editor support too.  Start the server
+;;; with `stardust run' and M-x dust-connect, or C-c M-j to do both.
+(let* ((current "~/Code/stardust/current")
+       (release (and (file-directory-p current)
+                     (expand-file-name "../.." (file-truename current))))
+       (emacs-dir (and release (expand-file-name "editors/emacs" release))))
+  (when (and emacs-dir (file-directory-p emacs-dir))
+    (add-to-list 'load-path (expand-file-name "ron-mode" emacs-dir))
+    (add-to-list 'load-path (expand-file-name "dust-mode" emacs-dir))
+    (add-to-list 'load-path emacs-dir)
+    (with-eval-after-load 'treesit
+      (add-to-list 'treesit-extra-load-path
+                   (expand-file-name "grammars" emacs-dir)))
+    ;; stardust.el requires eglot, which requires compat.  Before Elpaca
+    ;; activates packages that resolves to Emacs's built-in compat stub and
+    ;; blocks Compat 31, so wait until Elpaca has finished.
+    (add-hook 'elpaca-after-init-hook (lambda () (require 'stardust)))))
 
 ;;; Eglot workspace configuration (global, all languages).
 ;;; gopls: enable staticcheck linting and auto-complete unimported packages.
 ;;; basedpyright: default settings (works well out of the box).
 
 (with-eval-after-load 'eglot
-  ;; Register scheme-langserver for static Chez/R6RS code intelligence.
-  ;; Start it explicitly with M-x eglot in Chez buffers so it is never
-  ;; selected for `gerbil-mode', which derives from `scheme-mode'.
-  ;; Geiser remains responsible for REPL interaction and evaluation.
-  (add-to-list 'eglot-server-programs
-               '(scheme-mode . ("scheme-langserver"
-                                "-m" "enable"
-                                "-t" "disable")))
-
   ;; Register gxlsp (Gerbil language server, with gxlint diagnostics and
-  ;; gxfmt formatting) for `gerbil-mode'.  Added after the `scheme-mode'
-  ;; entry so it comes first and wins for Gerbil buffers.  The snapshot is a
-  ;; frozen build, independent of rebuilds in the checkout.
+  ;; gxfmt formatting) for `gerbil-mode'.  The snapshot is a frozen build,
+  ;; independent of rebuilds in the checkout.
   (add-to-list 'eglot-server-programs
                '(gerbil-mode . ("/home/jay/Code/workbench-gerbil/scratch/gxlsp-snapshot/gxlsp")))
 
@@ -1972,10 +2013,12 @@ Uses `gh' for GitHub/GHE remotes, `fj' for Forgejo/Codeberg."
 
   ;; Show clangd's parameter/type hints in C/C++ while keeping the quieter
   ;; no-inlay-hints default for other language servers.
+  ;; Stardust's server reports evaluation results as inlay hints.
   (defun jb-eglot-configure-inlay-hints ()
-    "Enable Eglot inlay hints only in managed C and C++ buffers."
+    "Enable Eglot inlay hints only in managed C, C++ and DUST buffers."
     (if (and (eglot-managed-p)
-             (derived-mode-p 'c-mode 'c++-mode 'c-ts-mode 'c++-ts-mode))
+             (derived-mode-p 'c-mode 'c++-mode 'c-ts-mode 'c++-ts-mode
+                             'dust-mode))
         (eglot-inlay-hints-mode 1)
       (eglot-inlay-hints-mode -1)))
   (add-hook 'eglot-managed-mode-hook #'jb-eglot-configure-inlay-hints)
