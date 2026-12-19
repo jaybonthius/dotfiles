@@ -618,6 +618,15 @@ in
     force = true;
   };
 
+  # ── Tuna ────────────────────────────────────────────────────────────
+  # Only init.ss: the rest of ~/.config/tuna holds secrets and scratch.
+  # Tuna writes plugin commits through the link into this file, so
+  # `tuna --install` and `--update` show up as dotfiles diffs.
+  xdg.configFile."tuna/init.ss" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/init.ss";
+    force = true;
+  };
+
   # ── Emacs ───────────────────────────────────────────────────────────
   # Emacs config uses Elpaca for package management, so we just symlink
   # the config files. minimal-emacs.d is a flake input.
