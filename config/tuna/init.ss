@@ -398,6 +398,8 @@
 (use-plugin git-blame)
 (use-plugin git-dired)
 (use-plugin git-sequence)
+(use-plugin git-stash)
+(use-plugin git-tags)
 (use-plugin git-notes)
 (use-plugin git-patches)
 (use-plugin git-links)
