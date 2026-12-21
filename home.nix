@@ -293,6 +293,7 @@ in
       flock
       ruff
       basedpyright
+      marksman # Markdown LSP
       d2
       drawio
 
