@@ -625,7 +625,6 @@ in
   # `tuna --install` and `--update` show up as dotfiles diffs.
   xdg.configFile."tuna/init.ss" = {
     source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/init.ss";
-    force = true;
   };
   xdg.configFile."tuna/user.css" = {
     source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/user.css";
