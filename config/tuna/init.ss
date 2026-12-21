@@ -1,5 +1,5 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "b1f18685a6206286ff81983661b776ada7d37f56"))
-(import (tuna) (hooks) (options) (tables))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "ce125bea0808e23d9bb638edfc6508cedb9db580"))
+(import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
 (use-plugin jobs)
@@ -8,10 +8,11 @@
 (use-plugin buffers)
 (use-plugin web
   (config
-    (options:set! web:hosts '("tuna.tungo.org" "tuna-authelia.tungo.org")
-                  web:port 9450
-                  web:listen-also "172.17.0.1"
-                  web:proxy-secret-file "/home/jay/.config/tuna/proxy-secret")
+    (options:set! web:port 9450)
+    (when (string=? (host-name) "tungo")
+      (options:set! web:hosts '("tuna.tungo.org" "tuna-authelia.tungo.org")
+                    web:listen-also "172.17.0.1"
+                    web:proxy-secret-file "/home/jay/.config/tuna/proxy-secret"))
     (tables:set! web:stylesheets 'user "user.css")))
 (use-plugin keys)
 (use-plugin ending
@@ -30,7 +31,7 @@
     (options:set! files:recent-limit 300)
     (options:set! files:buffer-name-style
       (lambda (base folders)
-        (fold-left (lambda (name folder) (string-append name "•" folder)) base (reverse folders))))
+        (fold-left (lambda (name folder) (string-append name " — " folder)) base (reverse folders))))
     (options:set! files:delete-by-moving-to-trash? #t)
     (options:set! files:require-final-newline #t)))
 
@@ -41,7 +42,7 @@
 (use-plugin icons)
 (use-plugin codicons)
 (use-plugin material-icons)
-(use-plugin modus)
+(use-plugin modus) 
 (use-plugin ui)
 (use-plugin layout
   (config
@@ -76,7 +77,11 @@
   (config
     (options:set! editing:delete-selection #t)
     (options:set! editing:tab-always-indent 'complete)
-    (options:set! editing:tab-first-completion 'word-or-paren-or-punct)))
+    (options:set! editing:tab-first-completion 'word-or-paren-or-punct)
+    (commands:define-command (insert-space [n (commands:prefix-number)])
+      "Inserts N spaces at each cursor."
+      (editing:self-insert n #\space))
+    (keys:bind! keys:global "S-SPC" insert-space)))
 (use-plugin comment-syntax)
 (use-plugin comment)
 (use-plugin sexp)
@@ -140,7 +145,7 @@
     (keys:bind! keys:global "C-c o l" layout-tree:show)))
 (use-plugin sidebar
   (config
-    (sidebar:add! layout-tree:buffer "Layout" 'layout)
+    (sidebar:add! (lambda () (layout-tree:buffer layout-tree:windows)) "Windows" 'layout)
     (keys:bind! keys:global "C-c w s" sidebar:toggle)
     (keys:bind! keys:global "M-0" sidebar:focus)))
 (use-plugin breadcrumb
@@ -304,7 +309,9 @@
   (config
     (hooks:add! lua:mode-hook lsp:ensure)))
 (use-plugin makefile)
-(use-plugin markdown)
+(use-plugin markdown
+  (config
+    (hooks:add! markdown:mode-hook lsp:ensure)))
 (use-plugin nix
   (config
     (tables:set! lsp:language-servers "nix" (list lsp:nixd))

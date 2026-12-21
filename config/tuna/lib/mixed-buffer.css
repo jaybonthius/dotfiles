@@ -1,0 +1,101 @@
+@layer defaults, themes, preferences;
+
+@layer defaults {
+  .mixed-heading {
+    margin-block: 1.2em 0.4em;
+    font-family: var(--tuna-font-ui);
+  }
+
+  .mixed-code {
+    white-space: pre;
+    overflow-x: auto;
+    background: var(--tuna-surface-subtle);
+    border-radius: var(--tuna-panel-radius);
+    padding: var(--tuna-space-2);
+  }
+
+  .mixed-box {
+    border: var(--tuna-border-width) solid var(--tuna-border);
+    border-radius: var(--tuna-panel-radius);
+    padding: var(--tuna-space-2) var(--tuna-space-3);
+    margin-block: var(--tuna-space-2);
+  }
+
+  .mixed-row {
+    display: flex;
+    gap: 1ch;
+    block-size: 1.6rem;
+    align-items: center;
+    border-block-end: var(--tuna-border-width) solid var(--tuna-border);
+  }
+
+  .mixed-row-number {
+    inline-size: 5ch;
+    color: var(--tuna-text-muted);
+  }
+
+  .mixed-card {
+    box-sizing: border-box;
+    min-block-size: var(--mixed-card-block-size, 80px);
+    border: var(--tuna-border-width) solid var(--tuna-border-strong);
+    border-radius: var(--tuna-panel-radius);
+    padding: var(--tuna-space-3);
+    margin-block: var(--tuna-space-2);
+    background: var(--tuna-surface-subtle);
+    font-family: var(--tuna-font-ui);
+    white-space: normal;
+  }
+
+  .mixed-tags {
+    color: var(--tuna-text-muted);
+  }
+
+  .mixed-table {
+    font-family: var(--tuna-font-ui);
+    white-space: normal;
+  }
+
+  .mixed-figure {
+    box-sizing: border-box;
+    block-size: var(--mixed-figure-block-size, 240px);
+    margin: var(--tuna-space-2) 0;
+    display: grid;
+    place-items: end start;
+    padding: var(--tuna-space-2);
+    background: repeating-linear-gradient(45deg, var(--tuna-surface-subtle) 0 12px, transparent 12px 24px);
+    border: var(--tuna-border-width) dashed var(--tuna-border-strong);
+  }
+
+  .mixed-image {
+    margin: var(--tuna-space-2) 0;
+  }
+
+  .mixed-image img {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  .mixed-late {
+    box-sizing: border-box;
+    block-size: 3em;
+    overflow: hidden;
+    border: var(--tuna-border-width) solid var(--tuna-warning);
+    padding: var(--tuna-space-2);
+    animation: mixed-late-grow 0s 1.5s forwards;
+    white-space: normal;
+  }
+
+  @keyframes mixed-late-grow {
+    to { block-size: var(--mixed-late-block-size, 400px); }
+  }
+
+  .mixed-details {
+    white-space: normal;
+    border: var(--tuna-border-width) solid var(--tuna-border);
+    padding: var(--tuna-space-2);
+  }
+
+  .mixed-details p {
+    block-size: 300px;
+  }
+}

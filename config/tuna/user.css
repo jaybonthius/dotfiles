@@ -1,0 +1,29 @@
+[data-face^="rainbow-delimiters.depth-"]:not([data-face="rainbow-delimiters.depth-1"]) {
+  color: color-mix(in srgb, var(--tuna-text) 30%, var(--tuna-surface));
+}
+
+
+
+
+/* Emacs look: Modus bold constructs, heading sizes and palette overrides */
+:root {
+  --modus-bold-constructs: bold;
+  --faces-markup-heading-1-font-size: 1.3em;
+  --faces-markup-heading-2-font-size: 1.2em;
+  --faces-markup-heading-3-font-size: 1.1em;
+  --modus-keyword: var(--modus-fg-main);
+  --modus-builtin: var(--modus-fg-main);
+  --modus-preprocessor: var(--modus-fg-main);
+  --modus-fnname: var(--modus-red-warmer);
+  --modus-fnname-call: var(--modus-fg-main);
+  --modus-type: var(--modus-fg-main);
+  --modus-string: var(--modus-green-warmer);
+  --modus-number: var(--modus-magenta-warmer);
+  --modus-constant: var(--modus-magenta-warmer);
+  --modus-variable: var(--modus-cyan-warmer);
+  --modus-variable-use: var(--modus-fg-main);
+  --modus-property: var(--modus-cyan-warmer);
+  --modus-rx-backslash: var(--modus-fg-main);
+  --modus-docstring: var(--modus-yellow-warmer);
+  --modus-comment: var(--modus-yellow-warmer);
+}

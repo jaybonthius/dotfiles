@@ -620,12 +620,21 @@ in
   };
 
   # ── Tuna ────────────────────────────────────────────────────────────
-  # Only init.ss: the rest of ~/.config/tuna holds secrets and scratch.
-  # Tuna writes plugin commits through the link into this file, so
+  # File by file: the rest of ~/.config/tuna holds secrets and scratch.
+  # Tuna writes plugin commits through the link into init.ss, so
   # `tuna --install` and `--update` show up as dotfiles diffs.
   xdg.configFile."tuna/init.ss" = {
     source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/init.ss";
     force = true;
+  };
+  xdg.configFile."tuna/user.css" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/user.css";
+  };
+  xdg.configFile."tuna/lib/mixed-buffer.sls" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/lib/mixed-buffer.sls";
+  };
+  xdg.configFile."tuna/lib/mixed-buffer.css" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${homeDirectory}/dotfiles/config/tuna/lib/mixed-buffer.css";
   };
 
   # ── Emacs ───────────────────────────────────────────────────────────
