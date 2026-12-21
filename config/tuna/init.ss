@@ -311,7 +311,9 @@
 (use-plugin makefile)
 (use-plugin markdown
   (config
-    (hooks:add! markdown:mode-hook lsp:ensure)))
+    (hooks:add! markdown:mode-hook lsp:ensure)
+    (options:set! markdown:indent-on-enter 'indent-and-new-item)
+    (options:set! markdown:delete-markup-backward #t)))
 (use-plugin nix
   (config
     (tables:set! lsp:language-servers "nix" (list lsp:nixd))
