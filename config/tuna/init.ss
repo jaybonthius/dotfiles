@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "49bd0ff58f1bbbb71ab23b8ac2c9ee81e0f9395b"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "47f82bf9cbd7dde4d734fa557246d3eb7043e480"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -40,9 +40,9 @@
 (use-plugin inter)
 (use-plugin jetbrains-mono)
 (use-plugin icons)
-(use-plugin codicons (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/codicons"))
+(use-plugin codicons)
 (use-plugin material-icons)
-(use-plugin modus) 
+;; (use-plugin modus) 
 (use-plugin ui)
 (use-plugin layout
   (config
@@ -84,7 +84,7 @@
     (keys:bind! keys:global "S-SPC" insert-space)))
 (use-plugin comment-syntax)
 (use-plugin comment)
-(use-plugin sexp (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/sexp"))
+(use-plugin sexp)
 (use-plugin clipboard)
 (use-plugin scratch)
 (use-plugin command-line)
@@ -150,9 +150,7 @@
     (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer layout-tree:windows)))
     (keys:bind! keys:global "C-c w s" sidebar:toggle)
     (keys:bind! keys:global "M-0" sidebar:focus)))
-(use-plugin syntax-tree (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/syntax-tree"))
 (use-plugin syntax-tree-panel
-  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/syntax-tree-panel")
   (config
     (sidebar:add! "Syntax tree" 'list-tree syntax-tree-panel:buffer)
     (keys:bind! keys:global "C-c o t" syntax-tree-panel:show)))
@@ -209,7 +207,6 @@
 (use-plugin prog)
 (use-plugin text)
 (use-plugin treesit
-  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/treesit")
   (config
     (options:set! treesit:excluded-captures '())))
 (use-plugin show-paren)
@@ -250,7 +247,6 @@
     (options:set! xref-picker:preview-delay 0.4)
     (keys:bind! keys:global "C-c l s" xref-picker:find-apropos)))
 (use-plugin lsp
-  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/lsp")
   (config
     (tables:set! lsp:servers lsp:basedpyright
       (lsp:server '("basedpyright-langserver" "--stdio")
@@ -298,7 +294,6 @@
     (hooks:add! dust:mode-hook
       (lambda () (options:set-local! rainbow-delimiters:mode #t)))))
 (use-plugin ion
-  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/ion")
   (config
     (options:set! ion:program
       '("/home/jay/Code/workbench-stardust/spikes/ion/ion-2026.12.21-x86_64-linux/bin/ion"))
@@ -422,6 +417,7 @@
 (use-plugin git-remotes)
 (use-plugin git-blame)
 (use-plugin git-dired)
+(use-plugin git-file-tree)
 (use-plugin git-sequence)
 (use-plugin git-stash)
 (use-plugin git-tags)
