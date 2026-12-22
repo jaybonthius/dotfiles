@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "47f82bf9cbd7dde4d734fa557246d3eb7043e480"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "637b7f7a1c782094648f9adcbe5f75e6fa772a90"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -142,12 +142,14 @@
     (keys:bind! keys:global "C-c o s" outline-list:show)))
 (use-plugin layout-tree
   (config
+    (buffers:with-buffer (layout-tree:buffer "Windows")
+      (options:set-local! layout-tree:root layout-tree:windows))
     (keys:bind! keys:global "C-c o l" layout-tree:show)))
 (use-plugin file-tree)
 (use-plugin sidebar
   (config
     (sidebar:add! "Explorer" 'files file-tree:buffer outline-list:buffer)
-    (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer layout-tree:windows)))
+    (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer "Windows")))
     (keys:bind! keys:global "C-c w s" sidebar:toggle)
     (keys:bind! keys:global "M-0" sidebar:focus)))
 (use-plugin syntax-tree-panel
