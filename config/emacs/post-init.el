@@ -878,6 +878,27 @@ Ensures required directories and files exist, sets up file-notify."
   :ensure t
   :demand t)
 
+;;; Eglot 1.27 from GNU ELPA.  Emacs 30's built-in Eglot 1.17 lacks
+;;; `eglot--docver', which ion-mode's evaluation commands use.  Elpaca skips
+;;; built-in dependencies unless asked, so the core packages Eglot 1.27 needs
+;;; newer versions of are listed here.  Eldoc 1.16 only satisfies Elpaca's
+;;; version check: Emacs preloads its own eldoc, and Eglot 1.27 uses nothing
+;;; new from 1.16.  Pinned GNU ELPA tarballs: Elpaca's default recipe for a
+;;; core package clones all of Emacs.
+(defmacro jb-elpa-tarball (package version)
+  "Install PACKAGE at VERSION from its GNU ELPA tarball with Elpaca."
+  `(elpaca (,package :type tar :inherit nil :files (:defaults)
+                     :url ,(format "https://elpa.gnu.org/packages/%s-%s.tar"
+                                   package version))))
+
+(jb-elpa-tarball eldoc "1.16.0")
+(jb-elpa-tarball jsonrpc "1.0.31")
+(jb-elpa-tarball flymake "1.4.8")
+(jb-elpa-tarball project "0.12.0")
+(jb-elpa-tarball xref "1.8.0")
+(jb-elpa-tarball refactor "0.1.2")
+(jb-elpa-tarball eglot "1.27")
+
 ;;; hl-todo: highlight TODO/FIXME/etc keywords.
 
 (use-package hl-todo
@@ -1974,6 +1995,16 @@ namespace, or imports a :module path, which Chez code never does."
     ;; blocks Compat 31, so wait until Elpaca has finished.
     (add-hook 'elpaca-after-init-hook (lambda () (require 'stardust)))))
 
+;;; Ion: ion-mode and its Eglot client from the release's editors/emacs.
+;;; Loads lazily on the first .ion file, after Elpaca has activated compat.
+(let ((ion-release "~/Code/workbench-stardust/spikes/ion/ion-2026.12.21-x86_64-linux"))
+  (when (file-directory-p ion-release)
+    (add-to-list 'load-path (expand-file-name "editors/emacs" ion-release))
+    (autoload 'ion-mode "ion-mode" "Major mode for Ion source." t)
+    (add-to-list 'auto-mode-alist '("\\.ion\\'" . ion-mode))
+    (add-hook 'ion-mode-hook #'eglot-ensure)
+    (setq ion-server-program (expand-file-name "bin/ion" ion-release))))
+
 ;;; Eglot workspace configuration (global, all languages).
 ;;; gopls: enable staticcheck linting and auto-complete unimported packages.
 ;;; basedpyright: default settings (works well out of the box).
@@ -2092,8 +2123,10 @@ namespace, or imports a :module path, which Chez code never does."
 
   )
 
-;; Load project.el during init to register Go module roots and dispatch commands.
-(require 'project)
+;; Load project.el at startup to register Go module roots and dispatch commands.
+;; Wait for Elpaca so the GNU ELPA project.el that Eglot needs loads, not the
+;; built-in one.
+(add-hook 'elpaca-after-init-hook (lambda () (require 'project)))
 
 ;;; Language tools
 
@@ -2656,6 +2689,9 @@ racket-hash-lang-mode's token-based fontification."
   (jb-modus-dim-inner-parens))
 
 ;; Flymake backend for raco review: lint Racket source files.
+;; Calls `flymake--log-1', the expansion of `flymake-log', because expanding
+;; that macro while this file loads would load the built-in Flymake before
+;; Elpaca activates GNU ELPA's.
 (defvar-local jb-flymake-racket-review--proc nil
   "The running raco-review process for the current buffer, if any.")
 
@@ -2712,7 +2748,8 @@ REPORT-FN is the Flymake callback for reporting diagnostics."
                                               (line-end-position)))))
                              (unless (eq (process-status proc) 'signal)
                                (funcall report-fn diags))))
-                       (flymake-log :warning "Canceling obsolete raco review check %s" proc))
+                       (flymake--log-1 :warning 'post-init
+                                       "Canceling obsolete raco review check %s" proc))
                    (kill-buffer (process-buffer proc))))))))))
 
 ;; scribble-mode: dedicated major mode for Scribble docs (.scrbl).
