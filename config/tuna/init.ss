@@ -146,15 +146,8 @@
       (options:set-local! layout-tree:root layout-tree:windows))
     (keys:bind! keys:global "C-c o l" layout-tree:show)))
 (use-plugin file-tree)
-(use-plugin sidebar
-  (config
-    (sidebar:add! "Explorer" 'files file-tree:buffer (sidebar:collapsed outline-list:buffer))
-    (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer "Windows")))
-    (keys:bind! keys:global "C-c w s" sidebar:toggle)
-    (keys:bind! keys:global "M-0" sidebar:focus)))
 (use-plugin syntax-tree-panel
   (config
-    (sidebar:add! "Syntax tree" 'list-tree syntax-tree-panel:buffer)
     (keys:bind! keys:global "C-c o t" syntax-tree-panel:show)))
 (use-plugin breadcrumb
   (config
@@ -410,9 +403,16 @@
   (config
     (tables:set! layout:display-rules git-status:buffer? layout:display-zoomed)))
 (use-plugin git-commit)
-(use-plugin git-changes
+(use-plugin git-changes)
+;; After every plugin with a panel in it, so the panels are listed here in their order.
+(use-plugin sidebar
   (config
-    (sidebar:add! "Source Control" 'source-control (list git-changes:message git-changes:buffer) (sidebar:collapsed git-changes:graph))))
+    (sidebar:add! "Explorer" 'files file-tree:buffer (sidebar:collapsed outline-list:buffer))
+    (sidebar:add! "Source Control" 'source-control (list git-changes:message git-changes:buffer) (sidebar:collapsed git-changes:graph))
+    (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer "Windows")))
+    (sidebar:add! "Syntax tree" 'list-tree syntax-tree-panel:buffer)
+    (keys:bind! keys:global "C-c w s" sidebar:toggle)
+    (keys:bind! keys:global "M-0" sidebar:focus)))
 (use-plugin git-diff)
 (use-plugin git-file)
 (use-plugin diff-gutter)
