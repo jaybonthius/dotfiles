@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "e303f6872968689327a3f7963bb709c0d65e2cf6"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "46de6fd1c1a3b8f8e54d35c14330d3ba49f6d4c1"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -447,7 +447,10 @@
       (mail/store:account
         [maildir "demo"]
         [from-name "Robin Vale"]
-        [addresses "robin@work.example"]))))
+        [addresses "robin@work.example"]))
+    (sidebar:add! "Mail" 'email mail/folders:buffer)
+    ;; Turning to a mail buffer from another opens the panel.
+    (hooks:add! mail:entered mail:show-folders)))
 
 ;;; Chats
 (use-plugin pi
