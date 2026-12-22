@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "2c688696285e64a7cd67d072c02efd58ccfd2ebd"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "b448de5f311d389fb3964152f9b41a59e4efc18a"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -54,6 +54,7 @@
   (config
     (options:set! echo-area:echo-keystrokes 0.125)))
 (use-plugin mode-icons)
+(use-plugin title-bar)
 (use-plugin status-line
   (config
     (tables:remove! status-line:segments status-line:minor-modes)))
