@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "783ce9467bfe495da7d9a17ca5e6b37441c7c889"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "3eca9feecea4f6a12d079e398908393a5dada589"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -148,7 +148,7 @@
 (use-plugin file-tree)
 (use-plugin sidebar
   (config
-    (sidebar:add! "Explorer" 'files file-tree:buffer outline-list:buffer)
+    (sidebar:add! "Explorer" 'files file-tree:buffer (sidebar:collapsed outline-list:buffer))
     (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer "Windows")))
     (keys:bind! keys:global "C-c w s" sidebar:toggle)
     (keys:bind! keys:global "M-0" sidebar:focus)))
@@ -411,7 +411,7 @@
 (use-plugin git-commit)
 (use-plugin git-changes
   (config
-    (sidebar:add! "Source Control" 'source-control git-changes:buffer)))
+    (sidebar:add! "Source Control" 'source-control git-changes:buffer (sidebar:collapsed git-changes:graph))))
 (use-plugin git-diff)
 (use-plugin git-file)
 (use-plugin diff-gutter)
