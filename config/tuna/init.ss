@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "ce125bea0808e23d9bb638edfc6508cedb9db580"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "49bd0ff58f1bbbb71ab23b8ac2c9ee81e0f9395b"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -40,7 +40,7 @@
 (use-plugin inter)
 (use-plugin jetbrains-mono)
 (use-plugin icons)
-(use-plugin codicons)
+(use-plugin codicons (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/codicons"))
 (use-plugin material-icons)
 (use-plugin modus) 
 (use-plugin ui)
@@ -84,7 +84,7 @@
     (keys:bind! keys:global "S-SPC" insert-space)))
 (use-plugin comment-syntax)
 (use-plugin comment)
-(use-plugin sexp)
+(use-plugin sexp (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/sexp"))
 (use-plugin clipboard)
 (use-plugin scratch)
 (use-plugin command-line)
@@ -143,11 +143,19 @@
 (use-plugin layout-tree
   (config
     (keys:bind! keys:global "C-c o l" layout-tree:show)))
+(use-plugin file-tree)
 (use-plugin sidebar
   (config
-    (sidebar:add! (lambda () (layout-tree:buffer layout-tree:windows)) "Windows" 'layout)
+    (sidebar:add! "Explorer" 'files file-tree:buffer outline-list:buffer)
+    (sidebar:add! "Windows" 'layout (lambda () (layout-tree:buffer layout-tree:windows)))
     (keys:bind! keys:global "C-c w s" sidebar:toggle)
     (keys:bind! keys:global "M-0" sidebar:focus)))
+(use-plugin syntax-tree (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/syntax-tree"))
+(use-plugin syntax-tree-panel
+  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/syntax-tree-panel")
+  (config
+    (sidebar:add! "Syntax tree" 'list-tree syntax-tree-panel:buffer)
+    (keys:bind! keys:global "C-c o t" syntax-tree-panel:show)))
 (use-plugin breadcrumb
   (config
     (tables:set! status-line:segments breadcrumb:path (status-line:left 40))))
@@ -161,14 +169,17 @@
 (use-plugin save-place)
 (use-plugin persist-text-scale)
 (use-plugin editorconfig)
+(use-plugin file-icons)
+(use-plugin file-operations
+  (config
+    (options:set! file-operations:deletion-confirmer ask:y-or-n?)
+    (options:set! file-operations:target-in-other-view? #t)
+    (options:set! file-operations:recursive-copies (file-operations:recursion always))
+    (options:set! file-operations:create-destination-folders (file-operations:folder-creation ask))))
 (use-plugin dired
   (config
-    (options:set! dired:deletion-confirmer ask:y-or-n?)
-    (options:set! dired:other-listing-target? #t)
     (options:set! dired:refresh-when-revisited? #t)
-    (options:set! dired:free-space? #f)
-    (options:set! dired:recursive-copies (dired:recursion always))
-    (options:set! dired:create-destination-folders (dired:folder-creation ask))))
+    (options:set! dired:free-space? #f)))
 
 ;;; Processes
 (use-plugin ansi-colors)
@@ -198,6 +209,7 @@
 (use-plugin prog)
 (use-plugin text)
 (use-plugin treesit
+  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/treesit")
   (config
     (options:set! treesit:excluded-captures '())))
 (use-plugin show-paren)
@@ -238,6 +250,7 @@
     (options:set! xref-picker:preview-delay 0.4)
     (keys:bind! keys:global "C-c l s" xref-picker:find-apropos)))
 (use-plugin lsp
+  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/lsp")
   (config
     (tables:set! lsp:servers lsp:basedpyright
       (lsp:server '("basedpyright-langserver" "--stdio")
@@ -284,6 +297,14 @@
       (lambda () (options:set-local! strict-balance:mode #t)))
     (hooks:add! dust:mode-hook
       (lambda () (options:set-local! rainbow-delimiters:mode #t)))))
+(use-plugin ion
+  (local "/home/jay/Code/workbench-tuna/worktrees/plugins__try-ion/plugins/ion")
+  (config
+    (options:set! ion:program
+      '("/home/jay/Code/workbench-stardust/spikes/ion/ion-2026.12.21-x86_64-linux/bin/ion"))
+    (hooks:add! ion:mode-hook lsp:ensure)
+    (hooks:add! ion:mode-hook
+      (lambda () (options:set-local! strict-balance:mode #t)))))
 (use-plugin gitattributes)
 (use-plugin gitignore)
 (use-plugin go
@@ -314,6 +335,7 @@
     (hooks:add! markdown:mode-hook lsp:ensure)
     (options:set! markdown:indent-on-enter 'indent-and-new-item)
     (options:set! markdown:delete-markup-backward #t)))
+(use-plugin markdown-completion)
 (use-plugin nix
   (config
     (tables:set! lsp:language-servers "nix" (list lsp:nixd))
@@ -390,6 +412,9 @@
   (config
     (tables:set! layout:display-rules git-status:buffer? layout:display-zoomed)))
 (use-plugin git-commit)
+(use-plugin git-changes
+  (config
+    (sidebar:add! "Source Control" 'source-control git-changes:buffer)))
 (use-plugin git-diff)
 (use-plugin git-file)
 (use-plugin diff-gutter)
