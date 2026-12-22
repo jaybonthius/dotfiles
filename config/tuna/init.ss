@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "0b9cc1b4bf5d337d868177e3348694597d3e8dcf"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "b4614b87ef2fd9850d63dc95b84b7b1792ac5384"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -445,8 +445,10 @@
 (use-plugin chat
   (config
     (keys:bind! keys:global "C-c a t" chat:toggle)
-    (keys:bind! keys:global "C-c a r" chat:add-region)
-    (keys:bind! keys:global "C-c a d" chat:next-question)))
+    (keys:bind! keys:global "C-c a r" chat:add-region)))
+(use-plugin agents
+  (config
+    (keys:bind! keys:global "C-c a d" agents:next)))
 (use-plugin pi-chat
   (config
     (keys:bind! keys:global "C-c a p" pi-chat:open)))
