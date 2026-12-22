@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "b4614b87ef2fd9850d63dc95b84b7b1792ac5384"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "156a76e5c2c1339c9db6859bb17a6f1cd9856b37"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
