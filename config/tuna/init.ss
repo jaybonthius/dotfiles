@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "156a76e5c2c1339c9db6859bb17a6f1cd9856b37"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "a6d1862347f2cf707dbbe169a0abc49c86230893"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -327,6 +327,7 @@
   (config
     (hooks:add! lua:mode-hook lsp:ensure)))
 (use-plugin makefile)
+(use-plugin rich-text)
 (use-plugin markdown
   (config
     (hooks:add! markdown:mode-hook lsp:ensure)
@@ -411,7 +412,7 @@
 (use-plugin git-commit)
 (use-plugin git-changes
   (config
-    (sidebar:add! "Source Control" 'source-control git-changes:buffer (sidebar:collapsed git-changes:graph))))
+    (sidebar:add! "Source Control" 'source-control (list git-changes:message git-changes:buffer) (sidebar:collapsed git-changes:graph))))
 (use-plugin git-diff)
 (use-plugin git-file)
 (use-plugin diff-gutter)
