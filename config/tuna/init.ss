@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "b448de5f311d389fb3964152f9b41a59e4efc18a"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "e16ec22c8c16170a6a368c23ac694bf435317e27"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -438,7 +438,8 @@
 (use-plugin difftastic)
 
 ;;; Mail
-(use-plugin mail)
+;; Step 1 of mail, from its own branch until it is tried and merged.
+(use-plugin mail (local "~/Code/workbench-tuna/worktrees/plugins__mail/plugins/mail"))
 
 ;;; Chats
 (use-plugin pi
@@ -455,9 +456,11 @@
   (config
     (keys:bind! keys:global "C-c a p" pi-chat:open)))
 (use-plugin pi-picker)
-(use-plugin chat-picker
+(use-plugin chat-picker)
+(use-plugin terminal-agents)
+(use-plugin agent-picker
   (config
-    (keys:bind! keys:global "C-c a s" chat-picker:switch-to-chat)))
+    (keys:bind! keys:global "C-c a s" agent-picker:switch-to-agent)))
 (use-plugin pi-menu)
 (use-plugin acp)
 (use-plugin acp-chat
