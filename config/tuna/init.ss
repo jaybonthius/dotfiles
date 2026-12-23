@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "caa0ab0a4947276a9e21c07e248fe23c7642b5c8"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "6633bdba49fb11809e1cd2ee7e28e52435e4e6ce"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -443,12 +443,14 @@
   (config
     ;; Made-up mail in ~/Mail/demo. With no sync program, G only indexes.
     (options:set! mail/sync:command #f)
+    ;; Sends nothing: it keeps each message in ~/Mail/.pretend-sent.
+    (options:set! mail/send:program (list (string-append (getenv "HOME") "/Mail/pretend-msmtp") "--file=/dev/null"))
     (tables:set! mail/store:accounts "demo"
       (mail/store:account
         [maildir "demo"]
         [from-name "Robin Vale"]
         [addresses "robin@work.example"]))
-    (sidebar:add! "Mail" 'email mail/folders:buffer)
+    (sidebar:add! "Mail" 'mail mail/folders:buffer)
     ;; Turning to a mail buffer from another opens the panel.
     (hooks:add! mail:entered mail:show-folders)))
 
@@ -472,6 +474,9 @@
 (use-plugin agent-picker
   (config
     (keys:bind! keys:global "C-c a s" agent-picker:switch-to-agent)))
+(use-plugin agent-list
+  (config
+    (sidebar:add! "Agents" 'robot agent-list:buffer)))
 (use-plugin pi-menu)
 (use-plugin acp)
 (use-plugin acp-chat
