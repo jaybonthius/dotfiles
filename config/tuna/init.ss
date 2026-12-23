@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "6633bdba49fb11809e1cd2ee7e28e52435e4e6ce"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "bf13077ed611d916c6d9e337297e557ce03c1f4d"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -438,8 +438,7 @@
 (use-plugin difftastic)
 
 ;;; Mail
-;; Step 1 of mail, from its own branch until it is tried and merged.
-(use-plugin mail (local "~/Code/workbench-tuna/worktrees/plugins__mail/plugins/mail")
+(use-plugin mail
   (config
     ;; Made-up mail in ~/Mail/demo. With no sync program, G only indexes.
     (options:set! mail/sync:command #f)
