@@ -1,4 +1,4 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "95477576e71201a0b09210fe96975812709f3509"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "7644da877d6abb88ead11ba22ea14060552dbb82"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -466,21 +466,21 @@
     (hooks:add! mail:entered mail:show-folders)))
 
 ;;; Chats
-(use-plugin pi
-  (config
-    (options:set! pi:command '("pi" "--approve"))))
 (use-plugin chat
   (config
     (keys:bind! keys:global "C-c a t" chat:toggle)
     (keys:bind! keys:global "C-c a r" chat:add-region)))
+(use-plugin pi
+  (config
+    (options:set! pi/client:command '("pi" "--approve"))
+    (keys:bind! keys:global "C-c a p" pi:open)))
+(use-plugin acp
+  (config
+    (keys:bind! keys:global "C-c a a" acp:open)
+    (keys:bind! keys:global "C-c a A" acp:start)))
 (use-plugin agents
   (config
     (keys:bind! keys:global "C-c a d" agents:next)))
-(use-plugin pi-chat
-  (config
-    (keys:bind! keys:global "C-c a p" pi-chat:open)))
-(use-plugin pi-picker)
-(use-plugin chat-picker)
 (use-plugin terminal-agents)
 (use-plugin agent-picker
   (config
@@ -488,15 +488,6 @@
 (use-plugin agent-list
   (config
     (sidebar:add! "Agents" 'robot agent-list:buffer)))
-(use-plugin pi-menu)
-(use-plugin acp)
-(use-plugin acp-chat
-  (config
-    (keys:bind! keys:global "C-c a a" acp-chat:open)))
-(use-plugin acp-picker
-  (config
-    (keys:bind! keys:global "C-c a A" acp-picker:start)))
-(use-plugin acp-menu)
 
 ;;; Voice
 (use-plugin voice
