@@ -444,11 +444,24 @@ in
     "${jimeh-emacs}/Applications/Emacs.app/Contents/MacOS/bin"
   ];
 
-  # sessionVariables and sessionPath reach login shells only; user services
-  # such as Tuna start Stardust themselves and need both from the user manager.
+  # sessionVariables reach login shells only; Tuna starts Stardust itself and
+  # needs its license from the user manager.
   systemd.user.sessionVariables = lib.mkIf (pkgs.stdenv.isLinux && !isWorkMachine) {
     STARDUST_LICENSE = "${config.home.homeDirectory}/.config/stardust/stardust.license";
-    PATH = "${config.home.homeDirectory}/Code/stardust/current:\${PATH}";
+  };
+
+  # Tuna starts pi, language servers and other tools itself. A PATH in
+  # systemd.user.sessionVariables is lost: environment.d reads Ubuntu's
+  # 99-environment.conf (/etc/environment) after home-manager's file, and
+  # that sets PATH whole.
+  xdg.configFile."systemd/user/tuna.service.d/path.conf" = lib.mkIf pkgs.stdenv.isLinux {
+    text = ''
+      [Service]
+      Environment=PATH=${
+        lib.concatMapStringsSep ":" (lib.replaceStrings [ "$HOME" ] [ "%h" ]) config.home.sessionPath
+      }:%h/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin
+    '';
+    force = true;
   };
 
   # ── Fish shell ──────────────────────────────────────────────────────
