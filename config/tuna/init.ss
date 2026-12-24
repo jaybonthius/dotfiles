@@ -275,7 +275,12 @@
 (use-plugin css
   (config
     (hooks:add! css:mode-hook lsp:ensure)))
+(use-plugin d2)
 (use-plugin diff-mode)
+(use-plugin dingo
+  (config
+    (tables:set! dingo:languages "guide/page" #\◊)))
+(use-plugin djot)
 (use-plugin dockerfile
   (config
     (hooks:add! dockerfile:mode-hook lsp:ensure)))
@@ -296,6 +301,10 @@
     (hooks:add! ion:mode-hook lsp:ensure)
     (hooks:add! ion:mode-hook
       (lambda () (options:set-local! strict-balance:mode #t)))))
+(use-plugin emacs-lisp)
+(use-plugin fish
+  (config
+    (hooks:add! fish:mode-hook lsp:ensure)))
 (use-plugin gitattributes)
 (use-plugin gitignore)
 (use-plugin go
@@ -338,6 +347,9 @@
       (lambda ()
         (hooks:add-local! files:before-save lsp:format-buffer)
         (lsp:ensure)))))
+(use-plugin racket
+  (config
+    (hooks:add! racket:mode-hook lsp:ensure)))
 (use-plugin ron
   (config
     (languages:define-grammar ron
@@ -350,11 +362,17 @@
 (use-plugin rust
   (config
     (hooks:add! rust:mode-hook lsp:ensure)))
+(use-plugin scribble
+  (config
+    (hooks:add! scribble:mode-hook lsp:ensure)))
 (use-plugin sh-script
   (config
     (hooks:add! sh-script:mode-hook lsp:ensure)))
 (use-plugin sql)
 (use-plugin ssh-config)
+(use-plugin swift
+  (config
+    (hooks:add! swift:mode-hook lsp:ensure)))
 (use-plugin templ
   (config
     (hooks:add! templ:mode-hook lsp:ensure)))
@@ -371,6 +389,9 @@
 (use-plugin yaml
   (config
     (hooks:add! yaml:mode-hook lsp:ensure)))
+(use-plugin zig
+  (config
+    (hooks:add! zig:mode-hook lsp:ensure)))
 
 ;;; Scheme
 (use-plugin chez-scheme
