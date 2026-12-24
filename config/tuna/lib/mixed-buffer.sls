@@ -1,4 +1,5 @@
 #!tuna
+(plugin mixed-buffer)
 (import (buffers) (document) (views) (ui) (faces) (commands) (keys) (web) (haml) (tables))
 
 ;; *mixed* is a test buffer for scrolling: text and non-text nodes of

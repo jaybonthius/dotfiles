@@ -1,4 +1,5 @@
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "7644da877d6abb88ead11ba22ea14060552dbb82"))
+#!tuna
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "78f9664a79d74e570fa867255c85d795cde3eefa"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -53,6 +54,10 @@
 (use-plugin echo-area
   (config
     (options:set! echo-area:echo-keystrokes 0.125)))
+(use-plugin status-bar)
+(use-plugin connection
+  (config
+    (tables:set! status-bar:segments connection:status (status-bar:right 30))))
 (use-plugin mode-icons)
 (use-plugin title-bar)
 (use-plugin status-line
@@ -174,13 +179,15 @@
   (config
     (options:set! dired:refresh-when-revisited? #t)
     (options:set! dired:free-space? #f)))
+(use-plugin remote)
 
 ;;; Processes
 (use-plugin ansi-colors)
 (use-plugin runs
   (config
     (options:set! runs:follow-output? #t
-                  runs:always-stop? #t)))
+                  runs:always-stop? #t)
+    (tables:set! status-bar:segments runs:going (status-bar:right 10))))
 (use-plugin shell-commands
   (config
     (override-set! shell-commands:save-buffers
@@ -251,8 +258,6 @@
       (lsp:server '("ruff" "server")
         (ignored-capabilities (lsp:capabilities hover))))
     (tables:set! lsp:language-servers "python" (list lsp:basedpyright lsp:ruff))
-    (lsp:define-server czlsp '("czlsp" "--stdio"))
-    (tables:set! lsp:language-servers "scheme" (list czlsp))
     (keys:bind! keys:global "C-c l a" lsp:code-actions)
     (keys:bind! keys:global "C-c l f" lsp:format-buffer)
     (keys:bind! keys:global "C-c l i" lsp:find-implementation)
@@ -487,7 +492,8 @@
     (keys:bind! keys:global "C-c a s" agent-picker:switch-to-agent)))
 (use-plugin agent-list
   (config
-    (sidebar:add! "Agents" 'robot agent-list:buffer)))
+    (sidebar:add! "Agents" 'robot agent-list:buffer)
+    (tables:set! status-bar:segments agent-list:attention (status-bar:right 20))))
 
 ;;; Voice
 (use-plugin voice
