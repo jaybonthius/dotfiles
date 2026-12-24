@@ -1,5 +1,5 @@
 #!tuna
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "78f9664a79d74e570fa867255c85d795cde3eefa"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "de6f0d1a7abb243002f3629ee489e55173b07c89"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
@@ -60,6 +60,7 @@
     (tables:set! status-bar:segments connection:status (status-bar:right 30))))
 (use-plugin mode-icons)
 (use-plugin title-bar)
+(use-plugin key-bar)
 (use-plugin status-line
   (config
     (tables:remove! status-line:segments status-line:minor-modes)))
