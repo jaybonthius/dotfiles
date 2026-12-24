@@ -461,15 +461,6 @@
 ;;; Mail
 (use-plugin mail
   (config
-    ;; Made-up mail in ~/Mail/demo. With no sync program, G only indexes.
-    (options:set! mail/sync:command #f)
-    ;; Sends nothing: it keeps each message in ~/Mail/.pretend-sent.
-    (options:set! mail/send:program (list (string-append (getenv "HOME") "/Mail/pretend-msmtp") "--file=/dev/null"))
-    (tables:set! mail/store:accounts "demo"
-      (mail/store:account
-        [maildir "demo"]
-        [from-name "Robin Vale"]
-        [addresses "robin@work.example"]))
     (sidebar:add! "Mail" 'mail mail/folders:buffer)
     ;; Turning to a mail buffer from another opens the panel.
     (hooks:add! mail:entered mail:show-folders)))
