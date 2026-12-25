@@ -1,5 +1,5 @@
 #!tuna
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "aaecedd37be7beca6cd0e775ae63c3811f064ab1"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "69fdc721d814128bf68137bc43947ee19b99ba00"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
