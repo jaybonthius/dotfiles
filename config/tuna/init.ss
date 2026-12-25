@@ -60,7 +60,9 @@
     (tables:set! status-bar:segments connection:status (status-bar:right 30))))
 (use-plugin mode-icons)
 (use-plugin title-bar)
-(use-plugin key-bar)
+(use-plugin key-bar
+  (config
+    (tables:set! status-bar:segments key-bar:toggle (status-bar:right 40))))
 (use-plugin status-line
   (config
     (tables:remove! status-line:segments status-line:minor-modes)))
