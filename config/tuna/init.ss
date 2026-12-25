@@ -474,6 +474,15 @@
     ;; Turning to a mail buffer from another opens the panel.
     (hooks:add! mail:entered mail:show-folders)))
 
+;;; Workouts
+(use-plugin map)
+(use-plugin activities
+  (config
+    (options:set! activities/text:units 'imperial)))
+(use-plugin activities-fit)
+(use-plugin activities-gpx)
+(use-plugin activities-tcx)
+
 ;;; Chats
 (use-plugin chat
   (config
