@@ -208,6 +208,7 @@
             project-commands:current-project-buffers project-commands:current-project-recent-files))))
 (use-plugin server)
 (use-plugin proced)
+(use-plugin top)
 
 ;;; Programming
 (use-plugin prog)
