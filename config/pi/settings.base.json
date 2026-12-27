@@ -70,42 +70,42 @@
     "agentOverridesByProvider": {
       "anthropic": {
         "worker": {
-          "model": "anthropic/claude-opus-5-5"
+          "model": "anthropic/claude-opus-5-6"
         },
         "reviewer": {
-          "model": "anthropic/claude-opus-5-5"
+          "model": "anthropic/claude-opus-5-6"
         },
         "planner": {
-          "model": "anthropic/claude-opus-5-5"
+          "model": "anthropic/claude-opus-5-6"
         },
         "oracle": {
-          "model": "anthropic/claude-opus-5-5"
+          "model": "anthropic/claude-opus-5-6"
         },
         "scout": {
-          "model": "anthropic/claude-sonnet-5-5"
+          "model": "anthropic/claude-sonnet-5-6"
         },
         "context-builder": {
-          "model": "anthropic/claude-sonnet-5-5"
+          "model": "anthropic/claude-sonnet-5-6"
         },
         "researcher": {
-          "model": "anthropic/claude-sonnet-5-5"
+          "model": "anthropic/claude-sonnet-5-6"
         },
         "delegate": {
-          "model": "anthropic/claude-sonnet-5-5"
+          "model": "anthropic/claude-sonnet-5-6"
         }
       },
       "openai-codex": {
         "worker": {
-          "model": "openai-codex/gpt-6.1-sol"
+          "model": "openai-codex/gpt-6.3-astra"
         },
         "reviewer": {
-          "model": "openai-codex/gpt-6.1-sol"
+          "model": "openai-codex/gpt-6.3-astra"
         },
         "planner": {
-          "model": "openai-codex/gpt-6.1-sol"
+          "model": "openai-codex/gpt-6.3-astra"
         },
         "oracle": {
-          "model": "openai-codex/gpt-6.1-sol"
+          "model": "openai-codex/gpt-6.3-astra"
         },
         "scout": {
           "model": "openai-codex/gpt-6-luna"
