@@ -184,6 +184,10 @@
     (options:set! dired:refresh-when-revisited? #t)
     (options:set! dired:free-space? #f)))
 (use-plugin remote)
+(use-plugin denote
+  (config
+    (options:set! denote/notes:folders '("~/org/notes/"))
+    (keys:bind! keys:global "C-c n" denote:keymap)))
 
 ;;; Processes
 (use-plugin ansi-colors)
