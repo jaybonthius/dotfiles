@@ -1,5 +1,5 @@
 #!tuna
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "a57e341cb9dd1f3c6774f73f3ac15614adf0b0fa"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "bb862512410d05eabff9c0283562d137aed5c44c"))
 (source kernel (git "https://github.com/tunaverse/kernel") (commit "b14e7bcac2bea0d8f27a3d6cc89ba7eb71b16297"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
@@ -354,6 +354,7 @@
   (config
     (tables:set! lsp:language-servers "nix" (list lsp:nixd))
     (hooks:add! nix:mode-hook lsp:ensure)))
+(use-plugin org)
 (use-plugin python
   (config
     (hooks:add! python:mode-hook
