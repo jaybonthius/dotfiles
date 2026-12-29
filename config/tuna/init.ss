@@ -112,6 +112,7 @@
     (options:set! completion-list:fixed-height? #t)
     (options:set! completion-list:lines 15)))
 (use-plugin completion-popup)
+(use-plugin completion-popup-docs)
 (use-plugin completion-annotations)
 (use-plugin file-picker
   (config
