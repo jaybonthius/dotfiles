@@ -305,8 +305,6 @@
       (lambda () (options:set-local! rainbow-delimiters:mode #t)))))
 (use-plugin ion
   (config
-    (options:set! ion:program
-      '("/home/jay/Code/workbench-stardust/spikes/ion/ion-2026.12.21-x86_64-linux/bin/ion"))
     (hooks:add! ion:mode-hook lsp:ensure)
     (hooks:add! ion:mode-hook
       (lambda () (options:set-local! strict-balance:mode #t)))))
