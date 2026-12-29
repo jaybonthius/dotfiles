@@ -474,6 +474,11 @@
     ;; Turning to a mail buffer from another opens the panel.
     (hooks:add! mail:entered mail:show-folders)))
 
+;;; Databases
+(use-plugin database
+  (config
+    (sidebar:add! "Databases" 'database database/tree:buffer)))
+
 ;;; Workouts
 (use-plugin map)
 (use-plugin activities
