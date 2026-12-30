@@ -500,6 +500,9 @@
 (use-plugin activities-gpx)
 (use-plugin activities-tcx)
 
+;;; Homes for sale, M-x houses
+(use-plugin houses)
+
 ;;; Only on tungo
 ;; A use-plugin line cannot stand inside another form, but a loaded file may hold one.
 (when (string=? (host-name) "tungo")
