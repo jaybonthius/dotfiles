@@ -1,6 +1,6 @@
 #!chai
-(source chai (git "https://github.com/tunaverse/chai") (commit "ae8ae665577ceed5483f90255f671ca621fd3b87"))
-(source kernel (git "https://github.com/tunaverse/kernel") (commit "f4121ccdeff88f7a8c58a01ef0374930a58ac7a7"))
+(source chai (git "https://github.com/tunaverse/chai") (commit "f5353299c890e1eb62ee4f3583a9f72886c89609"))
+(source kernel (git "https://github.com/tunaverse/kernel") (commit "647fa1ebaf1a93e003a6f7b8fe62d9adbbce5b68"))
 
 (import (options))
 
