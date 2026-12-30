@@ -295,7 +295,7 @@
 (use-plugin diff-mode)
 (use-plugin dingo
   (config
-    (tables:set! dingo:languages "guide/page" #\◊)))
+    (tables:set! dingo:languages "guide" #\◊)))
 (use-plugin djot)
 (use-plugin dockerfile
   (config
