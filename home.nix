@@ -448,6 +448,8 @@ in
   # needs its license from the user manager.
   systemd.user.sessionVariables = lib.mkIf (pkgs.stdenv.isLinux && !isWorkMachine) {
     STARDUST_LICENSE = "${config.home.homeDirectory}/.config/stardust/stardust.license";
+    PI_CACHE_RETENTION = "long";
+    PI_SUBAGENT_CACHE_RETENTION = "short";
   };
 
   # Tuna starts pi, language servers and other tools itself. A PATH in

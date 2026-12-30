@@ -32,7 +32,7 @@
         "inheritSkills": true
       },
       "reviewer": {
-        "thinking": "xhigh",
+        "thinking": "high",
         "tools": "inherit",
         "inheritSkills": true
       },
@@ -70,10 +70,10 @@
     "agentOverridesByProvider": {
       "anthropic": {
         "worker": {
-          "model": "anthropic/claude-opus-5-6"
+          "model": "anthropic/claude-sonnet-5-6"
         },
         "reviewer": {
-          "model": "anthropic/claude-opus-5-6"
+          "model": "anthropic/claude-sonnet-5-6"
         },
         "planner": {
           "model": "anthropic/claude-opus-5-6"
@@ -125,5 +125,21 @@
   "powerline": {
     "welcome": false,
     "fixedEditor": false
+  },
+  "compaction": {
+    "modelOverrides": {
+      "anthropic/claude-opus-5-6": {
+        "reserveTokens": 800000
+      },
+      "anthropic/claude-sonnet-5-6": {
+        "reserveTokens": 800000
+      },
+      "anthropic-2/claude-opus-5-6": {
+        "reserveTokens": 800000
+      },
+      "anthropic-2/claude-sonnet-5-6": {
+        "reserveTokens": 800000
+      }
+    }
   }
 }

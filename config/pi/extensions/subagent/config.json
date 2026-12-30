@@ -1,5 +1,5 @@
 {
-  "maxSubagentSpawnsPerSession": 1000,
+  "maxSubagentSpawnsPerSession": 100,
   "control": {
     "activeNoticeAfterMs": 1800000
   }

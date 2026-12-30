@@ -81,6 +81,11 @@ fish_add_path $HOME/.npm-global/bin
 # Force pi to use zellij as the subagent multiplexer backend
 set -gx PI_SUBAGENT_MUX zellij
 
+# A chat that waits longer than five minutes keeps its prompt cache; subagents
+# rarely wait, and an hour's cache costs more to write.
+set -gx PI_CACHE_RETENTION long
+set -gx PI_SUBAGENT_CACHE_RETENTION short
+
 # Tell subprocesses and agent extensions that the interactive shell is Fish.
 set -gx SHELL (which fish)
 
