@@ -223,6 +223,7 @@
   (config
     (options:set! treesit:excluded-captures '())))
 (use-plugin show-paren)
+(use-plugin electric-pair)
 (use-plugin strict-balance)
 (use-plugin rainbow-delimiters
   (config
@@ -313,7 +314,7 @@
   (config
     (hooks:add! ion:mode-hook lsp:ensure)
     (hooks:add! ion:mode-hook
-      (lambda () (options:set-local! strict-balance:mode #t)))))
+      (lambda () (options:set-local! strict-balance:mode #t electric-pair:mode #t)))))
 (use-plugin emacs-lisp)
 (use-plugin fish
   (config
