@@ -1,6 +1,6 @@
 #!tuna
-(source plugins (git "https://github.com/tunaverse/plugins") (commit "8b7a1ca34946bd84e6ed6a63049fb995099b4936"))
-(source kernel (git "https://github.com/tunaverse/kernel") (commit "f4121ccdeff88f7a8c58a01ef0374930a58ac7a7"))
+(source plugins (git "https://github.com/tunaverse/plugins") (commit "9cf18f531cc74b6b1c0cebe1b38a35b134a823e0"))
+(source kernel (git "https://github.com/tunaverse/kernel") (commit "647fa1ebaf1a93e003a6f7b8fe62d9adbbce5b68"))
 (import (tuna) (hooks) (options) (tables) (only (host) host-name))
 
 ;;; Core
