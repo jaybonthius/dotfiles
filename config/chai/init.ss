@@ -26,3 +26,5 @@
 ;; An API key, so what these models do is paid by use.
 (options:set! anthropic:key '(command "sed -n 's/^ANTHROPIC_API_KEY=//p' ~/Code/workbench-tuna/.env"))
 (options:set! skills:folders '("~/.pi/agent/skills" ".pi/skills"))
+(options:set! context-files:files '("~/.pi/agent/AGENTS.md" "~/.pi/agent/APPEND_SYSTEM.md"))
+(options:set! skills:prompt-folders '("~/.pi/agent/prompts" ".pi/prompts"))
