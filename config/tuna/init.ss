@@ -500,6 +500,12 @@
 (use-plugin activities-gpx)
 (use-plugin activities-tcx)
 
+;;; One day in one list
+(use-plugin life (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life"))
+(use-plugin life-calendar (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life-calendar"))
+(use-plugin life-activities (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life-activities"))
+(use-plugin life-denote (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life-denote"))
+
 ;;; Chats
 (use-plugin chat
   (config
