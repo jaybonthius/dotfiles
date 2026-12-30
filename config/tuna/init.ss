@@ -500,9 +500,10 @@
 (use-plugin activities-gpx)
 (use-plugin activities-tcx)
 
-;;; Location history
-;; M-x dawarich asks for the address of your Dawarich and its API key.
-(use-plugin dawarich (local "~/Code/workbench-tuna/worktrees/plugins__dawarich/plugins/dawarich"))
+;;; Only on tungo
+;; A use-plugin line cannot stand inside another form, but a loaded file may hold one.
+(when (string=? (host-name) "tungo")
+  (load (string-append (getenv "HOME") "/dotfiles/config/tuna/tungo.ss")))
 
 ;;; One day in one list
 (use-plugin life (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life"))
