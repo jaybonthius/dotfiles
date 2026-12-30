@@ -1,4 +1,5 @@
 {
+  "timeoutMs": 86400000,
   "maxSubagentSpawnsPerSession": 100,
   "control": {
     "activeNoticeAfterMs": 1800000

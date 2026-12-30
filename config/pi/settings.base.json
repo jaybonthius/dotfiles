@@ -129,16 +129,16 @@
   "compaction": {
     "modelOverrides": {
       "anthropic/claude-opus-5-6": {
-        "reserveTokens": 800000
+        "reserveTokens": 600000
       },
       "anthropic/claude-sonnet-5-6": {
-        "reserveTokens": 800000
+        "reserveTokens": 600000
       },
       "anthropic-2/claude-opus-5-6": {
-        "reserveTokens": 800000
+        "reserveTokens": 600000
       },
       "anthropic-2/claude-sonnet-5-6": {
-        "reserveTokens": 800000
+        "reserveTokens": 600000
       }
     }
   }
