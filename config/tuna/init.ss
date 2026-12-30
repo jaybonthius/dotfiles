@@ -509,6 +509,11 @@
   (config
     (options:set! pi/client:command '("pi" "--approve"))
     (keys:bind! keys:global "C-c a p" pi:open)))
+(use-plugin chai
+  (config
+    ;; The service's PATH has no ~/.local/bin.
+    (options:set! chai/client:command (list (string-append (getenv "HOME") "/.local/bin/chai")))
+    (keys:bind! keys:global "C-c a c" chai:open)))
 (use-plugin acp
   (config
     (keys:bind! keys:global "C-c a a" acp:open)
