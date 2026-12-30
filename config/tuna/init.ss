@@ -484,6 +484,12 @@
   (config
     (sidebar:add! "Databases" 'database database/tree:buffer)))
 
+;;; Calendar
+(use-plugin calendar
+  (config
+    ;; M-x calendar:accounts adds an account.
+    (sidebar:add! "Calendar" 'calendar calendar/panel:buffer)))
+
 ;;; Workouts
 (use-plugin map)
 (use-plugin activities
