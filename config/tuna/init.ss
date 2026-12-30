@@ -500,6 +500,10 @@
 (use-plugin activities-gpx)
 (use-plugin activities-tcx)
 
+;;; Location history
+;; M-x dawarich asks for the address of your Dawarich and its API key.
+(use-plugin dawarich (local "~/Code/workbench-tuna/worktrees/plugins__dawarich/plugins/dawarich"))
+
 ;;; One day in one list
 (use-plugin life (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life"))
 (use-plugin life-calendar (local "~/Code/workbench-tuna/worktrees/plugins__life/plugins/life-calendar"))
