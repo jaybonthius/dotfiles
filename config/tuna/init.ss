@@ -537,6 +537,8 @@
   (config
     (sidebar:add! "Agents" 'robot agent-list:buffer)
     (tables:set! status-bar:segments agent-list:attention (status-bar:right 20))))
+;; M-x automations: prompts to Pi and commands that run at set times.
+(use-plugin automation-list)
 
 ;;; Voice
 (use-plugin voice
