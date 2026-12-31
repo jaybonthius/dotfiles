@@ -119,7 +119,9 @@
     (hooks:add! completion:find-region file-picker:file-name-region 20)
     (options:set! file-picker:preview-delay 0.4)
     (keys:bind! keys:global "C-x C-r" file-picker:find-recent-file)))
-(use-plugin buffer-picker)
+(use-plugin buffer-picker
+  (config
+    (keys:bind! keys:global "C-x k" buffer-picker:kill-current-buffer)))
 (use-plugin command-picker)
 (use-plugin dabbrev
   (config
@@ -471,6 +473,7 @@
 (use-plugin git-sparse-checkout)
 (use-plugin git-ignore)
 (use-plugin git-clone)
+(use-plugin git-forge)
 (use-plugin difftastic)
 
 ;;; Mail
@@ -499,6 +502,8 @@
 (use-plugin activities-fit)
 (use-plugin activities-gpx)
 (use-plugin activities-tcx)
+(use-plugin activities-garmin)
+(use-plugin training)
 
 ;;; Homes for sale, M-x houses
 (use-plugin houses)
