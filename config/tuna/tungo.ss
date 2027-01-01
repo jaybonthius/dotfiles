@@ -9,8 +9,10 @@
 
 ;;; Health data from the phone
 (use-plugin health
-  (local "~/Code/workbench-tuna/worktrees/plugins__health-trial/plugins/health")
   (config
-    (options:set! health/receiver:public-address "https://tungo.tail464f6f.ts.net:8498")))
-(use-plugin health-life-dashboard
-  (local "~/Code/workbench-tuna/worktrees/plugins__health-trial/plugins/health-life-dashboard"))
+    ;; Caddy runs in a container, which cannot reach 127.0.0.1, and its own
+    ;; network's address may not be up yet when Tuna starts.
+    (options:set! health/receiver:address "0.0.0.0"
+                  health/receiver:public-address "https://health.tungo.org"
+                  health:units 'imperial)))
+(use-plugin health-life-dashboard)
