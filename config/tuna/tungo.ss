@@ -8,11 +8,9 @@
                   dawarich:key '(file "~/.config/tuna/dawarich-key"))))
 
 ;;; Health data from the phone
+;; The phone reaches the receiver through tailscale serve.
 (use-plugin health
   (config
-    ;; Caddy runs in a container, which cannot reach 127.0.0.1, and its own
-    ;; network's address may not be up yet when Tuna starts.
-    (options:set! health/receiver:address "0.0.0.0"
-                  health/receiver:public-address "https://health.tungo.org"
+    (options:set! health/receiver:public-address "https://tungo.tail464f6f.ts.net:8498"
                   health:units 'imperial)))
 (use-plugin health-life-dashboard)
